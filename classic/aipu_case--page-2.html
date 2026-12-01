@@ -1,0 +1,113 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN">
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>客户案例-杭州爱普医疗器械股份有限公司</title>
+    <meta name="keywords" content="杭州爱普医疗器械股份有限公司">
+    <meta name="description" content="杭州爱普医疗器械股份有限公司">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="templates/default/css/public.css">
+    <link rel="stylesheet" href="templates/default/css/main.css">
+    <script src="templates/default/js/jquery-3.2.1.min.js"></script>
+<meta name="robots" content="noindex"><link rel="stylesheet" href="responsive.css"></head>
+<body>
+
+<div class="top">
+         <div class="nav wow fadeInDown">
+             <ul>
+                 <li><a href="index.html">爱普首页</a></li>
+                 <li><a href="about_company.html">关于爱普</a></li>
+                 <li><a href="aipu_product.html">产品中心</a></li>
+                 <li><img src="templates/default/img/about-jianjie_05.png" alt=""></li>
+                 <li><a href="aipu_news.html">新闻动态</a></li>
+                 <li><a href="aipu_case.html" class="active">客户案例</a></li>
+                 <li style="position: relative;">
+				 
+                 	
+                 	<a href="contact_us.html">联系我们</a></li>
+             </ul>
+         </div>
+     </div>
+<div class="about_bg1">
+        <img src="uploadfile/upfiles/201801091710285a5487048315d.png" class="about_bg" alt="客户案例">
+    </div>
+
+<div class="anli">
+    <div class="anli_main">
+        
+        <div class="anli_mainl fl">客户案例</div>
+        
+        <div class="anli_mainr fr">
+            <ul>
+                <li><a href="#javescript">您当前位置:</a></li>
+                <li><a href="index.html" class="active"> 首页&gt;</a></li>
+                <li><a href="aipu_case.html">客户案例</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="case_list">
+    <ul>
+                <li>
+            <a href="case_details/id-1.html">
+                <img src="uploadfile/upfiles/201801301433055a7011a10da0b.jpg" alt="成都军区总医院">
+                <div class="list_div">
+                    <div>成都军区总医院</div>
+                    <div></div>
+                </div>
+
+                <div class="list_hide" style="display: none">
+                    <div>成都军区总医院</div>
+                    <div><img src="templates/default/img/anli_16.png" alt="" class="list_img"></div>
+                </div>
+            </a>
+        </li>
+            </ul>
+</div>
+
+<div class="page">
+
+     <a id="feng" href="aipu_case.html">上一页</a> <a href="aipu_case.html">1</a> <a class="current">2</a>  <a id="feng" href="aipu_case--page-2.html">下一页</a></div>
+<footer></footer>
+<div class="last_footer">
+	Copyright©2018  杭州爱普医疗器械股份有限公司  版权所有  
+	<span>原站备案：</span><a href="https://beian.miit.gov.cn/" target="_blank" style="color:#000;" rel="noopener noreferrer" title="原网站的备案信息">浙ICP备15030348号-1</a> 
+			<a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33018302000463" target="_blank" style="color:#000;" rel="noopener noreferrer" title="原网站的备案信息"><img src="templates/default/img/police.png" alt="">浙公网安备33018302000463</a>
+	   
+	网站建设：<a href="https://www.doing.net.cn/" target="_blank" style="color:#000;" rel="noopener noreferrer">鼎易科技</a>
+	<span class="access"></span>
+</div>
+<script>
+	   $(".wfirst").mouseenter(function () {
+		$(".wechat_inner").stop().show().css("opacity","1");
+	});
+	$(".wfirst").mouseleave(function () {
+		$(".wechat_inner").stop().hide();
+	});
+		   $(".email_img").mouseenter(function () {
+		$(".mail_info").css("display","block");
+	});
+	$(".email_img").mouseleave(function () {
+		$(".mail_info").css("display","none");
+	});
+</script>
+<script src="responsive.js" defer></script></body>
+<script src="templates/default/js/main.js"></script>
+<script>
+    $(function () {
+$(".case_list>ul>li").mouseenter(function () {
+    $(".list_div").eq($(this).index()).hide();
+    $(".list_hide").eq($(this).index()).show();
+    $(this).stop().animate({bottom:"30px"});
+})
+        $(".case_list>ul>li").mouseleave(function () {
+            $(".list_div").eq($(this).index()).show();
+            $(".list_hide").eq($(this).index()).hide();
+            $(this).stop().animate({bottom:"0"});
+        })
+    })
+</script>
+</html>

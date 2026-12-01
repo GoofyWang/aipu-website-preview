@@ -1,0 +1,262 @@
+window.AIPU_CONTENT = {
+  news: [
+    {
+      id: 'suture-production-project-groundbreaking',
+      title: '爱普医疗年产 3000 万套医用缝合线项目开工',
+      category: '公司新闻',
+      date: '2026-09-11',
+      summary: '爱普医疗在杭州富阳启动医用缝合线建设项目，设计年产能为 3000 万套。',
+      paragraphs: [
+        '2026 年 9 月 10 日，杭州爱普医疗器械股份有限公司在富阳举行医用缝合线建设项目开工仪式。项目用地约 1.22 万平方米，规划建设两座研发和生产用楼。',
+        '公司在次日发布的项目进展中介绍，新项目计划引入自动化、数字化生产体系，设计年产能为 3000 万套医用缝合线。',
+      ],
+      source: 'http://www.hzapu.com/news_details/id-19.html',
+    },
+    {
+      id: 'cmef-spring-2026',
+      title: '爱普医疗参展第 93 届 CMEF',
+      category: '展会信息',
+      date: '2026-04-15',
+      summary: '爱普医疗在上海与专业观众交流，集中展示多类缝合针线产品。',
+      paragraphs: [
+        '第 93 届中国国际医疗器械博览会于 2026 年 4 月 9 日至 12 日在上海国家会展中心举行。爱普医疗携缝合针线系列参展，面向专业观众介绍产品组合和规格。',
+        '展会报道还记录了现场对产品研发、生产和质量管理的交流。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/news_details/id-18.html',
+    },
+    {
+      id: 'regional-distributors',
+      title: '爱普医疗征集区域代理合作伙伴',
+      category: '公司新闻',
+      date: '2026-03-02',
+      summary: '爱普医疗发布区域代理招募信息，面向全国征集缝合针线业务合作伙伴。',
+      paragraphs: [
+        '爱普医疗在 2026 年 3 月发布了区域代理招募信息，合作方向涉及医用缝合针线系列。',
+        '有意合作的渠道方可通过联系页面咨询，沟通所在地区和关注的产品系列。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/news_details/id-17.html',
+    },
+    {
+      id: 'manufacturing-and-inspection',
+      title: '走进爱普的生产与检验环节',
+      category: '公司新闻',
+      date: '2025-12-30',
+      summary: '原站技术专题记录了生产车间、检验室、数字化记录和包装设备。',
+      paragraphs: [
+        '爱普医疗发布的技术专题展示了倒刺线、无损伤针及埋线生产车间，也记录了物理检验室和化学检验室。',
+        '专题还介绍了制造执行系统（MES）的数据录入，以及企业自研的包装设备。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/news_details/id-16.html',
+    },
+    {
+      id: 'minimally-invasive-cardiac-congress',
+      title: '爱普医疗亮相中国微创心血管外科大会',
+      category: '公司新闻',
+      date: '2025-10-27',
+      summary: '爱普医疗在泉州介绍心外缝线、倒刺缝线和相关产品系列。',
+      paragraphs: [
+        '2025 年 10 月 25 日至 26 日，中国微创心血管外科大会在福建泉州举行。爱普医疗设置展位，展示心外系列产品和倒刺缝线。',
+        '参展团队与到访人员交流了产品分类、包装及规格信息。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/news_details/id-14.html',
+    },
+    {
+      id: 'cmef-autumn-2025',
+      title: '爱普医疗参展第 92 届 CMEF 秋季展',
+      category: '公司新闻',
+      date: '2025-10-10',
+      summary: '爱普医疗在秋季医博会上展示倒刺线、心外产品、基础缝线和医美系列。',
+      paragraphs: [
+        '第 92 届中国国际医疗器械博览会于 2025 年 9 月 26 日至 29 日举行。爱普医疗展位按系列陈列缝合产品，其中包括 PDO 圈套线。',
+        '展会期间，参展团队与国内外观众交流了产品组合和生产流程。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/news_details/id-13.html',
+    },
+    {
+      id: 'operating-room-nursing-conference',
+      title: '爱普医疗参加成都手术室护理学术交流会',
+      category: '公司新闻',
+      date: '2025-09-05',
+      summary: '围绕第 29 届手术室护理学术交流会议，爱普医疗展示多类缝合耗材。',
+      paragraphs: [
+        '第 29 届手术室护理学术交流会议于 2025 年 8 月 28 日至 31 日在成都举行。爱普医疗参展，并介绍基础缝线、心外产品、特殊缝线等系列。',
+        '团队在现场展示了倒刺线和可吸收性外科缝线，并与到访人员交流产品资料。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/news_details/id-12.html',
+    },
+    {
+      id: 'cmef-spring-2025',
+      title: '爱普医疗展示第 91 届 CMEF 春季展产品系列',
+      category: '展会信息',
+      date: '2025-05-29',
+      summary: '展会回顾介绍了倒刺线、医美、心外和基础缝线系列的新包装。',
+      paragraphs: [
+        '第 91 届中国国际医疗器械博览会于 2025 年 4 月 8 日至 11 日举行。爱普医疗参展，展示其倒刺线、医美、心外及基础缝线系列的新包装。',
+        '现场工作人员向来访人员介绍产品，并与海外观众交流出口业务。',
+      ],
+      source: 'http://www.hzapu.com/news_details/id-11.html',
+    },
+    {
+      id: 'cardiothoracic-conference-2017',
+      title: '第十七次全国胸心血管外科学术会议在杭州举行',
+      category: '公司新闻',
+      date: '2017-11-27',
+      summary: '爱普原站记录了会议日程、组织单位和学术交流议题。',
+      paragraphs: [
+        '第十七次全国胸心血管外科学术会议于 2017 年 11 月 2 日至 4 日在杭州国际博览中心举行。会议由中华医学会及其胸心血管外科学分会主办。',
+        '原站报道介绍了会议围绕心血管外科、胸外科、体外循环和重症监护开展的学术交流。',
+      ],
+      source: 'http://www.hzapu.com/news_details/id-9.html',
+    },
+    {
+      id: 'dufner-instrument-training-2017',
+      title: '爱普业务团队参加杜夫娜器械培训',
+      category: '员工天地',
+      date: '2017-11-26',
+      summary: '2017 年的员工活动记录介绍了销售团队参加的一次器械培训。',
+      paragraphs: [
+        '在第十七次全国胸心血管外科学术会议前，爱普为业务团队组织了一次杜夫娜器械培训。活动围绕心外科与胸腔镜器械的产品介绍展开，现场安排了展示与问答。',
+      ],
+      source: 'http://www.hzapu.com/news_details/id-8.html',
+    },
+    {
+      id: 'cmef-autumn-2017',
+      title: '第 78 届 CMEF 秋季展回顾',
+      category: '展会信息',
+      date: '2017-11-26',
+      summary: '爱普原站的展会资料介绍了秋季医博会覆盖的医疗器械品类与行业交流活动。',
+      paragraphs: [
+        '爱普原站收录了第 78 届秋季中国国际医疗器械博览会的展会资料，介绍了展会覆盖医疗影像、体外诊断、康复护理等品类，以及展会期间举办的专业论坛。',
+      ],
+      source: 'http://www.hzapu.com/news_details/id-7.html',
+    },
+  ],
+  cases: [
+    {
+      id: 'xijing-hospital',
+      title: '四医大西京医院',
+      category: '原站历史展示',
+      summary: '陕西西安 · 爱普原站留档的医院介绍。',
+      paragraphs: [
+        '爱普原站于 2018 年 1 月 30 日发布西京医院介绍。页面沿用当时的名称，记录了医院在西安的发展沿革。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/case_details/id-8.html',
+    },
+    {
+      id: 'beijing-anzhen-hospital',
+      title: '北京安贞',
+      category: '原站历史展示',
+      summary: '北京 · 爱普原站留档的北京安贞医院介绍。',
+      paragraphs: [
+        '爱普原站于 2018 年 1 月 10 日刊载首都医科大学附属北京安贞医院的历史介绍，提及医院始建于 1984 年，位于北京市朝阳区。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/case_details/id-6.html',
+    },
+    {
+      id: 'peking-university-third-hospital',
+      title: '北医大三院',
+      category: '原站历史展示',
+      summary: '北京 · 爱普原站留档的北京大学第三医院介绍。',
+      paragraphs: [
+        '爱普原站于 2018 年 1 月 10 日收录北京大学第三医院资料，介绍了医院自 1958 年创办以来的医疗、教学和科研工作。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/case_details/id-5.html',
+    },
+    {
+      id: 'guangdong-provincial-peoples-hospital',
+      title: '广东省人民医院',
+      category: '原站历史展示',
+      summary: '广东广州 · 爱普原站留档的医院介绍。',
+      paragraphs: [
+        '爱普原站于 2018 年 1 月 10 日刊载广东省人民医院简介，介绍了医院在广州的办院沿革与院区分布。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/case_details/id-4.html',
+    },
+    {
+      id: 'guangzhou-military-general-hospital',
+      title: '广州军区总医院',
+      category: '原站历史展示',
+      summary: '广东广州 · 采用爱普原站收录时的医院名称。',
+      paragraphs: [
+        '爱普原站于 2018 年 1 月 10 日收录当时的广州军区总医院，简介记录了医院始建于 1933 年，位于广州流花湖畔。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/case_details/id-3.html',
+    },
+    {
+      id: 'shaanxi-provincial-peoples-hospital',
+      title: '陕西省人民医院',
+      category: '原站历史展示',
+      summary: '陕西西安 · 爱普原站留档的医院介绍。',
+      paragraphs: [
+        '爱普原站于 2018 年 1 月 10 日刊载陕西省人民医院的概况，记录了医院于 1931 年成立。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/case_details/id-2.html',
+    },
+    {
+      id: 'chengdu-military-general-hospital',
+      title: '成都军区总医院',
+      category: '原站历史展示',
+      summary: '四川成都 · 采用爱普原站收录时的医院名称。',
+      paragraphs: [
+        '爱普原站于 2018 年 1 月 10 日收录成都军区总医院，名称沿用该条目的历史记录。',
+      ],
+      source: 'https://web.archive.org/web/20260811171643id_/http://www.hzapu.com/case_details/id-1.html',
+    },
+  ],
+  about: [
+    {
+      id: 'company-profile',
+      title: '公司简介',
+      category: '关于爱普',
+      summary: '位于杭州富阳，业务涵盖医用缝合针线的研发、生产与销售。',
+      paragraphs: [
+        '杭州爱普医疗器械股份有限公司位于浙江省杭州市富阳区，专注医用缝合材料。产品目录涵盖医用缝合针、带线缝合针、吸收性与非吸收性外科缝线，以及心外和特殊缝线等系列。',
+        '公司公开资料介绍了围绕缝合针线开展的研发工作、设备更新和生产自动化建设。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/about_company.html',
+    },
+    {
+      id: 'corporate-culture',
+      title: '企业文化',
+      category: '关于爱普',
+      summary: '企业文化围绕产品质量、技术改进和精益管理展开。',
+      paragraphs: [
+        '爱普将务实、求精与创新作为企业精神，并把技术积累与精益管理写入经营理念。',
+        '原站文化栏目还记录了企业的长期愿景，以及发展医用器械制造的使命。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/about_culture.html',
+    },
+    {
+      id: 'honors-and-qualifications',
+      title: '荣誉资质',
+      category: '关于爱普',
+      summary: '原站以图册展示历年荣誉与资质资料。',
+      paragraphs: [
+        '爱普原站的荣誉资质栏目按页陈列证书与荣誉图片，可在留档页面查看。',
+        '机构采购和合作时，适用的产品注册、备案及企业资质可通过主管部门或企业提供的有效文件核验。',
+      ],
+      source: 'https://web.archive.org/web/20260416045328id_/http://hzapu.com/about_honor.html',
+    },
+    {
+      id: 'company-film',
+      title: '企业宣传片',
+      category: '关于爱普',
+      summary: '爱普原站为企业宣传片设置了独立页面。',
+      paragraphs: [
+        '通过爱普的原始发布页，可查看企业宣传片。',
+      ],
+      source: 'http://www.hzapu.com/about_advertising.html',
+    },
+    {
+      id: 'medical-device-knowledge',
+      title: '医疗器械安全知识',
+      category: '关于爱普',
+      summary: '了解医疗器械的风险分类与产品信息查询入口。',
+      paragraphs: [
+        '我国根据医疗器械风险程度实行分类管理。第一类实行产品备案，第二类和第三类实行产品注册。',
+        '查询具体产品信息时，可使用产品名称或注册证、备案凭证所载编号查阅主管部门公开记录。',
+      ],
+      source: 'https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70607fc4160041a383e68ff6bfb2826f.html',
+    },
+  ],
+};
