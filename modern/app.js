@@ -26,6 +26,8 @@ const main = document.querySelector('#main');
 const nav = document.querySelector('#main-nav');
 const menu = document.querySelector('.menu-toggle');
 const headerSearch = document.querySelector('.header-search');
+const assetDirectory = document.body.dataset.assets || './assets/';
+const designName = document.body.dataset.designName;
 
 function escapeHtml(value = '') {
   const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -38,7 +40,8 @@ function categoryLabel(key) {
 
 function productImage(product) {
   if (product.image) {
-    return `<div class="product-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt)}" loading="lazy" decoding="async" width="586" height="438"></div>`;
+    const image = product.image.replace(/^\.\/assets\//, assetDirectory);
+    return `<div class="product-image"><img src="${escapeHtml(image)}" alt="${escapeHtml(product.alt)}" loading="lazy" decoding="async" width="586" height="438"></div>`;
   }
   return `<div class="product-image is-placeholder" aria-hidden="true"><span>${categoryLabel(product.category)}</span></div>`;
 }
@@ -226,7 +229,7 @@ function showAbout() {
     <section class="page-body"><div class="shell">
       <div class="about-layout">
         <figure class="facility-figure">
-          <img src="./assets/facility.webp" alt="医疗器械生产洁净车间的示意场景" width="1120" height="840">
+          <img src="${escapeHtml(assetDirectory)}facility.webp" alt="医疗器械生产洁净车间的示意场景" width="1120" height="840">
           <figcaption>医疗器械制造 · 场景示意</figcaption>
         </figure>
         <div class="about-copy"><h2>专注医用缝合材料</h2>
@@ -398,7 +401,7 @@ function renderRoute(initial = false) {
         title = showMissing();
     }
   }
-  document.title = isHome ? '爱普医疗 · 医用缝合材料' : `${title} · 爱普医疗`;
+  document.title = isHome ? `爱普医疗 · ${designName || '医用缝合材料'}` : `${title} · 爱普医疗`;
   nav.querySelectorAll('[data-nav]').forEach(link => {
     if (link.dataset.nav === view) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -471,7 +474,10 @@ headerSearch.addEventListener('click', event => {
 });
 window.addEventListener('hashchange', () => renderRoute());
 
-mountExplorer(document.querySelector('#home-explorer'), {}, true);
-document.querySelector('#home-news').innerHTML = content.news.slice(0, 3).map(item => articleCard(item, 'news')).join('');
-document.querySelector('#home-cases').innerHTML = content.cases.slice(0, 3).map(item => articleCard(item, 'cases')).join('');
+const homeExplorer = document.querySelector('#home-explorer');
+if (homeExplorer) mountExplorer(homeExplorer, {}, true);
+for (const section of ['news', 'cases']) {
+  const target = document.getElementById(`home-${section}`);
+  if (target) target.innerHTML = content[section].slice(0, 3).map(item => articleCard(item, section)).join('');
+}
 renderRoute(true);
