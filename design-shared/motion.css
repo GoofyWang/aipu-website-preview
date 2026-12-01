@@ -1,15 +1,36 @@
 @keyframes design-reveal {
-  from { opacity: 0; translate: 0 24px; }
+  from { opacity: .3; translate: 0 42px; }
   to { opacity: 1; translate: 0 0; }
 }
 
+@keyframes design-item-reveal {
+  from { opacity: .35; translate: 0 36px; scale: .975; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes design-photo-reveal {
+  from { opacity: .75; clip-path: inset(20% 0 20% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal].is-revealed,
+  [data-reveal].is-revealed:not(:focus-within),
   #route-view:not([hidden]) .page-head > .shell {
-    animation: design-reveal .65s cubic-bezier(.2,.65,.2,1) backwards;
+    animation: design-reveal .78s cubic-bezier(.18,.7,.24,1) backwards;
   }
 
-  [data-parallax-image] { translate: 0 var(--parallax-offset, 0px); }
+  [data-reveal-item].is-revealed:not(:focus-within) {
+    animation: design-item-reveal .72s cubic-bezier(.18,.72,.24,1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-parallax-image] {
+    translate: 0 var(--parallax-offset, 0px);
+    scale: 1.12;
+  }
+
+  .is-media-revealed [data-parallax-image] {
+    animation: design-photo-reveal .92s cubic-bezier(.18,.72,.24,1) backwards;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

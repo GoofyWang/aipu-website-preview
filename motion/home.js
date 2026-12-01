@@ -1,7 +1,9 @@
 (() => {
   const animation = matchMedia('(prefers-reduced-motion: no-preference)');
   const hero = document.querySelector('.story-hero');
-  const heroMessage = hero.querySelector('.story-hero-message');
+  const heroImage = hero.querySelector('.story-hero-images');
+  const heroLight = hero.querySelector('.story-hero-light');
+  const heroText = [...hero.querySelectorAll('.story-overline, h1 > span, .story-hero-description, .story-hero-message .actions')];
   const heroButtons = [...hero.querySelectorAll('[data-story-slide]')];
   const heroLabel = hero.querySelector('#story-hero-label');
   const heroFirst = hero.querySelector('#story-hero-first');
@@ -30,13 +32,31 @@
     },
   ];
 
-  function animateContent(element) {
-    if (!animation.matches) return;
-    element.getAnimations().forEach(active => active.cancel());
-    element.animate(
-      [{ opacity: .28, translate: '0 10px' }, { opacity: 1, translate: '0 0' }],
-      { duration: 510, easing: 'cubic-bezier(.22,.7,.18,1)' },
-    );
+  const runningAnimations = new Map();
+
+  function animate(element, frames, options) {
+    if (!animation.matches || typeof element.animate !== 'function') return;
+    runningAnimations.get(element)?.cancel();
+    const effect = element.animate(frames, { easing: 'cubic-bezier(.22,.7,.18,1)', ...options });
+    runningAnimations.set(element, effect);
+    effect.addEventListener('finish', () => {
+      if (runningAnimations.get(element) === effect) runningAnimations.delete(element);
+    }, { once: true });
+  }
+
+  function animateText(element, index) {
+    animate(element, [
+      { opacity: .65, transform: 'translateY(23px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ], { duration: 620, delay: index * 42, fill: 'backwards' });
+  }
+
+  function passLight(element, duration) {
+    animate(element, [
+      { opacity: 0, transform: 'translateX(-43%)', offset: 0 },
+      { opacity: .84, offset: .42 },
+      { opacity: 0, transform: 'translateX(49%)', offset: 1 },
+    ], { duration });
   }
 
   heroButtons.forEach((button, index) => {
@@ -52,7 +72,8 @@
       heroLink.href = story.route;
       heroCaption.textContent = story.caption;
       heroButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      animateContent(heroMessage);
+      heroText.forEach(animateText);
+      passLight(heroLight, 1180);
     });
   });
 
@@ -64,6 +85,9 @@
   const summary = feature.querySelector('#story-product-summary');
   const productLink = feature.querySelector('#story-product-link');
   const seriesLink = feature.querySelector('#story-series-link');
+  const productLight = feature.querySelector('.story-product-light');
+  const featureText = [...feature.querySelectorAll('.story-product-copy > *')];
+  let selection = 0;
 
   seriesButtons.forEach(button => {
     const product = window.AIPU_CATALOG.find(entry => entry.id === button.dataset.storyProduct);
@@ -76,7 +100,16 @@
       summary.textContent = product.summary;
       productLink.href = '#product/' + product.id;
       seriesLink.href = '#products?category=' + product.category;
-      animateContent(feature);
+      featureText.forEach(animateText);
+      const currentSelection = ++selection;
+      image.decode().then(() => {
+        if (currentSelection !== selection || feature.closest('[hidden]')) return;
+        animate(image, [
+          { opacity: .42, transform: 'translateX(5%) scale(1.14)', clipPath: 'inset(0 8% 0 0)' },
+          { opacity: 1, transform: 'translateX(0) scale(1)', clipPath: 'inset(0)' },
+        ], { duration: 740 });
+        passLight(productLight, 830);
+      }).catch(() => {});
     });
   });
 
@@ -101,27 +134,51 @@
     timeline.append(item);
   });
 
-  let readingTimeline = false;
+  const milestones = [...timeline.children];
+  const scrollSections = new Set();
   let scrollFrame = 0;
 
-  function updateTimeline() {
+  function updateScroll() {
     scrollFrame = 0;
-    const { top, height } = timeline.getBoundingClientRect();
-    const viewport = window.innerHeight;
-    const progress = (viewport * .9 - top) / (height + viewport * .25);
-    timeline.style.setProperty('--story-progress', `${Math.max(0, Math.min(progress, 1)) * 100}%`);
+    if (!animation.matches) return;
+    if (scrollSections.has(hero)) {
+      const progress = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
+      heroImage.style.setProperty('--hero-drift', `${progress * 96}px`);
+      heroImage.style.setProperty('--hero-depth', 1 + progress * .10);
+    }
+    if (scrollSections.has(timeline)) {
+      const { top, height } = timeline.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (window.innerHeight * .65 - top) / height));
+      milestones.forEach(item => item.classList.toggle('is-passed', item.offsetTop + 15 <= progress * height));
+      timeline.style.setProperty('--story-progress', progress);
+    }
   }
 
-  function scheduleTimeline() {
-    if (readingTimeline && animation.matches && !scrollFrame) scrollFrame = requestAnimationFrame(updateTimeline);
+  function scheduleScroll() {
+    if (scrollSections.size && animation.matches && !scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
   }
 
-  const observer = new IntersectionObserver(([entry]) => {
-    readingTimeline = entry.isIntersecting;
-    scheduleTimeline();
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) scrollSections.add(target);
+      else scrollSections.delete(target);
+    }
+    scheduleScroll();
   });
+  observer.observe(hero);
   observer.observe(timeline);
-  window.addEventListener('scroll', scheduleTimeline, { passive: true });
-  window.addEventListener('resize', scheduleTimeline);
-  animation.addEventListener('change', scheduleTimeline);
+  window.addEventListener('scroll', scheduleScroll, { passive: true });
+  window.addEventListener('resize', scheduleScroll);
+  animation.addEventListener('change', () => {
+    if (animation.matches) {
+      scheduleScroll();
+      return;
+    }
+    for (const effect of runningAnimations.values()) effect.cancel();
+    runningAnimations.clear();
+    heroImage.style.removeProperty('--hero-drift');
+    heroImage.style.removeProperty('--hero-depth');
+    milestones.forEach(item => item.classList.remove('is-passed'));
+    timeline.style.removeProperty('--story-progress');
+  });
 })();

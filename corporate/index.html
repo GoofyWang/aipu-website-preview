@@ -9,14 +9,14 @@
   <title>爱普医疗 · 企业全景版</title>
   <link rel="icon" href="../modern/assets/icon.png" type="image/png">
   <link rel="stylesheet" href="../modern/styles.css">
-  <link rel="stylesheet" href="../design-shared/motion.css">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../design-shared/motion.css?v=motion2">
+  <link rel="stylesheet" href="./style.css?v=motion2">
   <link rel="preload" href="../modern/assets/facility.webp" as="image">
   <script src="../modern/catalog.js" defer></script>
   <script src="../modern/content.js" defer></script>
   <script src="../modern/app.js" defer></script>
-  <script src="../design-shared/motion.js" defer></script>
-  <script src="./home.js" defer></script>
+  <script src="../design-shared/motion.js?v=motion2" defer></script>
+  <script src="./home.js?v=motion2" defer></script>
 </head>
 <body data-assets="../modern/assets/" data-design-name="企业全景版">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -42,25 +42,26 @@
   </header>
   <main id="main" tabindex="-1">
     <div id="home-view">
-      <section class="pano" aria-label="爱普医疗焦点内容" data-pano data-scene="company">
+      <section class="pano" aria-label="爱普医疗焦点内容" data-pano data-scene="company" data-intro>
         <div class="pano-film" aria-hidden="true">
           <img data-pano-image="company" class="is-current" src="../modern/assets/facility.webp" width="1120" height="840" alt="" fetchpriority="high">
-          <img data-pano-image="product" src="../modern/assets/hero.webp" width="1920" height="739" alt="" decoding="async">
-          <img data-pano-image="project" src="../design-shared/images/project-groundbreaking.webp" width="778" height="520" alt="" decoding="async">
+          <img data-pano-image="product" src="../modern/assets/hero.webp" width="1920" height="739" alt="" decoding="async" fetchpriority="low">
+          <img data-pano-image="project" src="../design-shared/images/project-groundbreaking.webp" width="778" height="520" alt="" decoding="async" fetchpriority="low">
+          <div class="pano-beam"></div>
         </div>
         <div class="shell pano-inner">
           <div class="pano-copy" id="pano-copy" aria-live="polite" aria-atomic="true">
             <p class="pano-kicker" data-pano-label>杭州爱普医疗器械股份有限公司</p>
-            <h1 data-pano-title>扎根富阳<br>专注医疗制造</h1>
+            <h1 data-pano-title><span>扎根富阳</span><span>专注医疗制造</span></h1>
             <p class="pano-description" data-pano-summary>了解杭州爱普的企业沿革、产品方向和制造资料。</p>
             <a class="button pano-button" data-pano-link href="#about">了解企业</a>
           </div>
           <p class="pano-caption" data-pano-caption>医疗器械制造 · 场景示意</p>
           <div class="pano-dock" aria-label="切换焦点内容">
             <div class="pano-choices" role="group" aria-label="焦点内容">
-              <button type="button" data-pano-choice="company" aria-controls="pano-copy" aria-pressed="true">关于爱普</button>
-              <button type="button" data-pano-choice="product" aria-controls="pano-copy" aria-pressed="false">缝合材料</button>
-              <button type="button" data-pano-choice="project" aria-controls="pano-copy" aria-pressed="false">项目动态</button>
+              <button type="button" data-pano-choice="company" aria-controls="pano-copy" aria-pressed="true"><span class="pano-meter" aria-hidden="true"></span>关于爱普</button>
+              <button type="button" data-pano-choice="product" aria-controls="pano-copy" aria-pressed="false"><span class="pano-meter" aria-hidden="true"></span>缝合材料</button>
+              <button type="button" data-pano-choice="project" aria-controls="pano-copy" aria-pressed="false"><span class="pano-meter" aria-hidden="true"></span>项目动态</button>
             </div>
             <button class="pano-play" type="button" aria-label="开始自动轮播" title="开始自动轮播" aria-pressed="false" data-pano-play></button>
           </div>

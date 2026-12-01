@@ -10,13 +10,13 @@
   <link rel="icon" href="../modern/assets/icon.png" type="image/png">
   <link rel="preload" href="../modern/assets/hero.webp" as="image">
   <link rel="stylesheet" href="../modern/styles.css">
-  <link rel="stylesheet" href="../design-shared/motion.css">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../design-shared/motion.css?v=motion2">
+  <link rel="stylesheet" href="./style.css?v=motion2">
   <script src="../modern/catalog.js" defer></script>
   <script src="../modern/content.js" defer></script>
   <script src="../modern/app.js" defer></script>
-  <script src="../design-shared/motion.js" defer></script>
-  <script src="./home.js" defer></script>
+  <script src="../design-shared/motion.js?v=motion2" defer></script>
+  <script src="./home.js?v=motion2" defer></script>
 </head>
 <body class="story-design" data-assets="../modern/assets/" data-design-name="品牌叙事版">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -43,12 +43,13 @@
 
   <main id="main" tabindex="-1">
     <div id="home-view">
-      <section class="story-hero" aria-label="爱普医疗简介" data-parallax>
+      <section class="story-hero" aria-label="爱普医疗简介">
         <div class="story-hero-visual" aria-hidden="true">
-          <div class="story-hero-images" data-parallax-image>
+          <div class="story-hero-images">
             <div class="story-hero-image story-hero-image--product"></div>
             <div class="story-hero-image story-hero-image--facility"></div>
           </div>
+          <div class="story-hero-light"></div>
         </div>
         <div class="shell story-hero-inner">
           <div class="story-hero-message" aria-live="polite">
@@ -114,6 +115,7 @@
             <article class="story-product-feature" id="story-product-feature" aria-live="polite">
               <div class="story-product-media">
                 <img id="story-product-image" src="../modern/assets/pga.webp" alt="PGA 外科缝线示意图" width="586" height="438" loading="lazy" decoding="async">
+                <div class="story-product-light" aria-hidden="true"></div>
                 <span>产品示意图</span>
               </div>
               <div class="story-product-copy">
